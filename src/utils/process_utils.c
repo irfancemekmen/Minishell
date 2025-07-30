@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 17:28:58 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/29 13:47:10 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/07/30 13:50:39 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ static void	update_underscore_env_v2(t_shell *shell, t_token *current)
 {
 	t_token	*last_world;
 
+	last_world = NULL;
 	while (current)
 	{
 		if (current->type == TOKEN_WORD)
@@ -67,7 +68,6 @@ static void	update_underscore_env_v2(t_shell *shell, t_token *current)
 void	update_underscore_env(t_shell *shell)
 {
 	t_token	*current;
-	t_token	*last_world;
 	int		has_pipe;
 
 	if (!shell->tokens)
@@ -88,7 +88,6 @@ void	update_underscore_env(t_shell *shell)
 	}
 	if (has_pipe)
 		return ;
-	last_world = NULL;
 	current = shell->tokens;
 	update_underscore_env_v2(shell, current);
 }

@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 12:28:54 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/29 13:46:56 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/07/30 12:50:40 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,6 @@ int	execute_command(t_shell *shell)
 	t_token	*curr;
 	int		num_pipes;
 
-	update_underscore_env(shell);
 	if (!shell->tokens)
 		return (0);
 	set_signal_handler(0);

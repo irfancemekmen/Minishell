@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/19 17:24:55 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/27 17:41:26 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/07/30 13:50:18 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ int	process_input(t_shell *shell)
 		shell->tokens = NULL;
 		return (0);
 	}
+	update_underscore_env(shell);
 	if (process_all_heredocs(shell->tokens, shell) < 0)
 		return (0);
 	execute_command(shell);
