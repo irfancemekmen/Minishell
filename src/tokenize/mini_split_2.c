@@ -13,19 +13,11 @@
 #include "../../include/minishell.h"
 #include "../../libft/libft.h"
 
-static void	handle_quote_sequence(const char *s, int *i,
-		t_quote_type *curr_quoted)
+static void	handle_quote_sequence(const char *s, int *i)
 {
 	char	quote;
 
 	quote = s[*i];
-	if (*curr_quoted == QUOTE_NONE)
-	{
-		if (quote == '\'')
-			*curr_quoted = QUOTE_SINGLE;
-		else if (quote == '"')
-			*curr_quoted = QUOTE_DOUBLE;
-	}
 	(*i)++;
 	while (s[*i] && s[*i] != quote)
 		(*i)++;
@@ -40,13 +32,12 @@ static void	parse_normal_chars_local(const char *s, int *i)
 		(*i)++;
 }
 
-static void	parse_complete_token(const char *s, int *i,
-		t_quote_type *curr_quoted)
+static void	parse_complete_token(const char *s, int *i)
 {
 	while (s[*i] && !is_space(s[*i]) && !is_operator_char(s[*i]))
 	{
 		if (s[*i] == '\'' || s[*i] == '"')
-			handle_quote_sequence(s, i, curr_quoted);
+			handle_quote_sequence(s, i);
 		else
 			parse_normal_chars_local(s, i);
 	}
@@ -71,10 +62,8 @@ static t_raw_token	extract_operator(const char *s, int *i)
 t_raw_token	extract_token(const char *s, int *i, bool *add_merge)
 {
 	t_raw_token		result;
-	t_quote_type	curr_quoted;
 	int				start;
 
-	curr_quoted = QUOTE_NONE;
 	result.quote_type = QUOTE_NONE;
 	while (s[*i] && is_space(s[*i]))
 		(*i)++;
@@ -87,10 +76,10 @@ t_raw_token	extract_token(const char *s, int *i, bool *add_merge)
 	if (is_operator_char(s[*i]))
 		return (extract_operator(s, i));
 	start = (*i);
-	parse_complete_token(s, i, &curr_quoted);
+	parse_complete_token(s, i);
 	if (s[*i] && !is_space(s[*i]) && !is_operator_char(s[*i]))
 		*add_merge = true;
 	result.value = ft_substr(s, start, *i - start);
-	result.quote_type = curr_quoted;
+	result.quote_type = QUOTE_NONE;
 	return (result);
 }

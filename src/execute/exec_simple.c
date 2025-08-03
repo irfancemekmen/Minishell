@@ -96,10 +96,16 @@ void	exec_child_command(t_shell *shell, t_token *cmd_tokens)
 	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
 	if (handle_redirections(cmd_tokens) == -1)
+	{
+		free_list();
 		exit(1);
+	}
 	filtered_cmd = filter_redirections(cmd_tokens);
 	if (!filtered_cmd)
+	{
+		free_list();
 		exit(0);
+	}
 	if (is_builtin(filtered_cmd->value))
 	{
 		exit_status = exec_builtin(shell, filtered_cmd);
@@ -108,7 +114,10 @@ void	exec_child_command(t_shell *shell, t_token *cmd_tokens)
 	}
 	argv = token_list_to_array(filtered_cmd);
 	if (!argv[0])
+	{
+		free_list();
 		exit(0);
+	}
 	path = get_full_path(argv[0], shell->env);
 	execute_external_command(argv, path, shell);
 }

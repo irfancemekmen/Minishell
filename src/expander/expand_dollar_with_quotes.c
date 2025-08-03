@@ -31,18 +31,21 @@ static char	*handle_variable_expansion(char *str, int *i, char **result,
 	char	*varname;
 	char	*value;
 
+	if (str[*i + 1] == '\'')
+	{
+		(*i)++;
+		return (*result);
+	}
 	if (ft_isalpha(str[*i + 1]) || str[*i + 1] == '_')
 	{
 		start = ++(*i);
-		while (str[*i] && (ft_isalnum(str[*i]) || str[*i] == '_'))
+		while (str[*i] && (ft_isalnum(str[*i]) || str[*i] == '_') && str[*i] != '\'' && str[*i] != '"')
 			(*i)++;
 		varname = ft_substr(str, start, *i - start);
 		value = ft_getenv(shell->env, varname);
 		ft_free(varname);
 		if (value)
 			*result = append_and_free(*result, ft_strdup(value));
-		else
-			*result = append_and_free(*result, ft_strdup(""));
 	}
 	else if (str[*i + 1] == '?')
 	{
@@ -114,10 +117,7 @@ char	*expand_dollar_with_quotes(char *str, t_shell *shell, int heredoc_flag)
 	result = ft_strdup("");
 	process_char(str, &result, shell, heredoc_flag);
 	ft_free(str);
-	if (result[0] == '\0')
-	{
-		ft_free(result);
-		return (NULL);
-	}
+	if (!result)
+		return (ft_strdup(""));
 	return (result);
 }
