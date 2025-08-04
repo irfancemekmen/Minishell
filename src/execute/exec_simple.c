@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 12:45:00 by iekmen            #+#    #+#             */
-/*   Updated: 2025/08/04 10:46:30 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/08/04 16:31:25 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,18 +78,7 @@ int	execute_simple_command(t_shell *shell, t_token *cmd_tokens)
 	}
 	set_signal_handler(1);
 	if (pid == 0)
-	{
-		if (double_shell(shell))
-			shell_lvl(shell);
-		signal(SIGINT, SIG_DFL);
-		signal(SIGQUIT, SIG_DFL);
-		if (handle_redirections(cmd_tokens) == -1)
-		{
-			free_list();
-			exit(1);
-		}
 		exec_child_command(shell, cmd_tokens);
-	}
 	if (double_shell(shell))
 		set_signal_handler(3);
 	return (wait_for_children(pid));
@@ -102,24 +91,23 @@ void	exec_child_command(t_shell *shell, t_token *cmd_tokens)
 	char	*path;
 	int		exit_status;
 
+	if (double_shell(shell))
+		shell_lvl(shell);
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, SIG_DFL);
+	if (handle_redirections(cmd_tokens) == -1)
+		safe_exit(1);
 	filtered_cmd = filter_redirections(cmd_tokens);
 	if (!filtered_cmd)
-	{
-		free_list();
-		exit(0);
-	}
+		safe_exit(1);
 	if (is_builtin(filtered_cmd->value))
 	{
 		exit_status = exec_builtin(shell, filtered_cmd);
-		free_list();
-		exit(exit_status);
+		safe_exit(exit_status);
 	}
 	argv = token_list_to_array(filtered_cmd);
 	if (!argv[0])
-	{
-		free_list();
-		exit(0);
-	}
+		safe_exit(0);
 	path = get_full_path(argv[0], shell->env);
 	execute_external_command(argv, path, shell);
 }

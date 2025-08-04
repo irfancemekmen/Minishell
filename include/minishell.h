@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 16:36:11 by iekmen            #+#    #+#             */
-/*   Updated: 2025/08/04 10:55:50 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/08/04 16:30:05 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ typedef struct s_raw_token
 
 extern int			g_signal;
 
+void				safe_exit(int status);
 int					ft_cd(t_token *cmd, t_shell *shell);
 int					ft_echo(t_token *cmd, t_shell *shell);
 int					ft_env(t_shell *shell);

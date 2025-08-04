@@ -6,12 +6,13 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 12:17:25 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/22 12:15:36 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/08/04 16:31:38 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/minishell.h"
 #include "../libft/libft.h"
+#include <stdlib.h>
 
 int	is_space(char c)
 {
@@ -29,4 +30,10 @@ void	parse_normal_chars(const char *s, int *i)
 	while (s[*i] && !is_space(s[*i]) && !is_operator_char(s[*i])
 		&& s[*i] != '\'' && s[*i] != '"')
 		(*i)++;
+}
+
+void	safe_exit(int status)
+{
+	free_list();
+	exit(status);
 }

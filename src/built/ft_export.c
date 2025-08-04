@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/28 13:51:29 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/28 13:04:13 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/08/04 17:45:31 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,12 +50,17 @@ static t_env	*add_new_env(t_env *env, char *name, char *value)
 	t_env	*tmp;
 
 	head = env;
-	while (env->next)
-		env = env->next;
+	if (env)
+	{
+		while (env->next)
+			env = env->next;
+	}
 	tmp = (t_env *)ft_malloc(sizeof(t_env));
 	tmp->name = name;
 	tmp->value = value;
 	tmp->next = NULL;
+	if (!env)
+		return (tmp);
 	env->next = tmp;
 	env = head;
 	return (env);
@@ -71,13 +76,13 @@ static t_env	*add_export(char *str, t_env *env, int flag)
 	if (flag == 1)
 	{
 		value = env_value(str);
-		if (have_env(env, name, value, 0))
+		if (env && have_env(env, name, value, 0))
 			return (env);
 	}
 	else
 	{
 		value = NULL;
-		if (have_env(env, name, value, 1))
+		if (env && have_env(env, name, value, 1))
 			return (env);
 	}
 	turn = add_new_env(env, name, value);
