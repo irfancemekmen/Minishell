@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/25 16:36:11 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/29 11:41:22 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/08/04 10:55:50 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 # define MINISHELL "MINISHELL>$ "
 
 # include <stdbool.h>
-# include <stdio.h>
 # include <sys/wait.h>
 
 typedef enum e_token_type
@@ -35,6 +34,7 @@ typedef enum s_quote_type
 	QUOTE_SINGLE,
 	QUOTE_DOUBLE,
 }					t_quote_type;
+
 typedef struct s_stdio_backup
 {
 	int				stdin_fd;
@@ -49,6 +49,7 @@ typedef struct s_token
 	bool			add_merge;
 	struct s_token	*next;
 }					t_token;
+
 typedef struct s_malloc
 {
 	void			*ptr;
@@ -165,5 +166,7 @@ void				struct_util(t_token **head, t_token **last,
 void				print_invalid_export(char *value, t_shell *shell);
 void				line_null(char *line, int temp_fd);
 void				update_underscore_env(t_shell *shell);
+void				handle_variable_expansion_2(int *i, char *str,
+						t_shell *shell, char **result);
 
 #endif

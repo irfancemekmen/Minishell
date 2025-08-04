@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/22 12:45:00 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/27 15:15:44 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/08/04 10:46:30 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,18 @@ int	execute_simple_command(t_shell *shell, t_token *cmd_tokens)
 	}
 	set_signal_handler(1);
 	if (pid == 0)
+	{
+		if (double_shell(shell))
+			shell_lvl(shell);
+		signal(SIGINT, SIG_DFL);
+		signal(SIGQUIT, SIG_DFL);
+		if (handle_redirections(cmd_tokens) == -1)
+		{
+			free_list();
+			exit(1);
+		}
 		exec_child_command(shell, cmd_tokens);
+	}
 	if (double_shell(shell))
 		set_signal_handler(3);
 	return (wait_for_children(pid));
@@ -91,15 +102,6 @@ void	exec_child_command(t_shell *shell, t_token *cmd_tokens)
 	char	*path;
 	int		exit_status;
 
-	if (double_shell(shell))
-		shell_lvl(shell);
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_DFL);
-	if (handle_redirections(cmd_tokens) == -1)
-	{
-		free_list();
-		exit(1);
-	}
 	filtered_cmd = filter_redirections(cmd_tokens);
 	if (!filtered_cmd)
 	{

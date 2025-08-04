@@ -6,7 +6,7 @@
 /*   By: iekmen <iekmen@student.42kocaeli.com.tr>   +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/21 14:17:13 by iekmen            #+#    #+#             */
-/*   Updated: 2025/07/28 13:30:23 by iekmen           ###   ########.fr       */
+/*   Updated: 2025/08/04 10:55:32 by iekmen           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,26 +27,13 @@ static char	*append_char_to_result(char **result, char c)
 static char	*handle_variable_expansion(char *str, int *i, char **result,
 		t_shell *shell)
 {
-	int		start;
-	char	*varname;
-	char	*value;
-
 	if (str[*i + 1] == '\'')
 	{
 		(*i)++;
 		return (*result);
 	}
 	if (ft_isalpha(str[*i + 1]) || str[*i + 1] == '_')
-	{
-		start = ++(*i);
-		while (str[*i] && (ft_isalnum(str[*i]) || str[*i] == '_') && str[*i] != '\'' && str[*i] != '"')
-			(*i)++;
-		varname = ft_substr(str, start, *i - start);
-		value = ft_getenv(shell->env, varname);
-		ft_free(varname);
-		if (value)
-			*result = append_and_free(*result, ft_strdup(value));
-	}
+		handle_variable_expansion_2(i, str, shell, result);
 	else if (str[*i + 1] == '?')
 	{
 		(*i) += 2;
